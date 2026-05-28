@@ -148,6 +148,11 @@ export class SendComponent implements OnInit, OnDestroy {
 
   verifyAmount(): void {
     //this.send.amount = parseFloat(String(this.send.amount));
+    // Normalize input: .1 -> 0.1, .5 -> 0.5 etc.
+    if (typeof this.send.amount === 'string' && this.send.amount.startsWith('.') && this.send.amount.length > 1) {
+      this.send.amount = '0' + this.send.amount;
+    }
+
 
     if ( +(this.send.amount || 0) === 0 ) {
       this.send.validAmount = false;
